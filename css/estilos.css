@@ -261,3 +261,97 @@ body {
         padding: 20px;
     }
 }
+/* Botón Favoritos en Tarjetas */
+.btn-fav {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: var(--blanco);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s;
+}
+
+.btn-fav:hover {
+    transform: scale(1.12);
+}
+
+.mensaje-vacio {
+    text-align: center;
+    background-color: var(--blanco);
+    padding: 40px 20px;
+    border-radius: 12px;
+    border: 1px dashed var(--borde-suave);
+    color: var(--texto-secundario);
+    margin-bottom: 40px;
+}
+
+/* Barra superior y favoritos en vista detalle */
+.barra-superior-detalle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-fav-detalle {
+    text-decoration: none;
+    background-color: var(--bg-crema);
+    color: var(--texto-principal);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--borde-suave);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-fav-detalle.fav-activo {
+    border-color: var(--terracota);
+    color: var(--terracota);
+    background-color: #FDF2F2;
+}
+
+/* Calculadora de Porciones */
+.calculadora-porciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px;
+    background-color: #FDF8F3;
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.botones-mult {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-mult {
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    background-color: var(--blanco);
+    color: var(--texto-principal);
+    border: 1px solid var(--borde-suave);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-mult:hover, .btn-mult.activo {
+    background-color: var(--verde-oliva);
+    color: var(--blanco);
+    border-color: var(--verde-oliva);
+}

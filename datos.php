@@ -123,6 +123,82 @@ $recetas = [
             'Incorpora la harina, el cacao y la sal tamizados con movimientos envolventes.',
             'Hornea durante 25 minutos exactos para que queden húmedos en el centro. Deja enfriar antes de cortar.'
         ]
+    ],
+    ,
+    [
+        'id' => 6,
+        'titulo' => 'Enchiladas Verdes de Pollo',
+        'categoria' => 'Mexicana',
+        'tiempo' => '35 min',
+        'porciones' => '4 personas',
+        'dificultad' => 'Fácil',
+        'imagen' => 'img/enchiladas.jpg',
+        'descripcion' => 'Tortillas de maíz rellenas de pollo deshebrado, bañadas en salsa verde de tomatillo con crema, queso fresco y cebolla.',
+        'ingredientes' => [
+            '12 tortillas de maíz',
+            '2 pechugas de pollo cocidas y deshebradas',
+            '500g de tomatillo verde sin cáscara',
+            '2 chiles serranos al gusto',
+            '1 taza de crema ácida',
+            '200g de queso fresco desmoronado y cilantro'
+        ],
+        'pasos' => [
+            'Hierve los tomatillos y los chiles serranos en agua durante 8 minutos hasta que cambien de color.',
+            'Licúa los tomatillos y chiles con un diente de ajo, un trozo de cebolla, cilantro y sal.',
+            'Calienta la salsa en una olla con un poco de aceite durante 5 minutos.',
+            'Pasa las tortillas ligeramente por aceite caliente, rellénalas de pollo y enróllalas en un plato.',
+            'Báñalas con la salsa verde bien caliente y decora con crema, queso fresco y aros de cebolla.'
+        ]
+    ],
+    [
+        'id' => 7,
+        'titulo' => 'Ceviche Clásico de Pescado',
+        'categoria' => 'Mariscos',
+        'tiempo' => '30 min',
+        'porciones' => '4 personas',
+        'dificultad' => 'Fácil',
+        'imagen' => 'img/ceviche.jpg',
+        'descripcion' => 'Cubos frescos de pescado blanco marinados en jugo de limón con jitomate, cebolla morada, cilantro y aguacate.',
+        'ingredientes' => [
+            '500g de filete de pescado blanco fresco en cubos pequeños',
+            '1 taza de jugo de limón recién exprimido',
+            '2 jitomates grandes picados sin semillas',
+            '1/2 cebolla morada picada finamente',
+            '1 aguacate maduro en cubos',
+            '1/2 taza de cilantro picado, sal y tostadas de maíz'
+        ],
+        'pasos' => [
+            'Coloca los cubos de pescado en un recipiente de vidrio y cúbrelos por completo con el jugo de limón.',
+            'Refrigera durante 20 minutos hasta que el pescado se torne opaco y firme.',
+            'Escurre la mitad del jugo de limón e incorpora el jitomate, la cebolla morada y el cilantro.',
+            'Sazona con sal y pimienta al gusto, mezcla suavemente y añade el aguacate al final.',
+            'Sirve bien frío acompañado de tostadas crujientes.'
+        ]
+    ],
+    [
+        'id' => 8,
+        'titulo' => 'Tiramisú Italiano Clásico',
+        'categoria' => 'Postres',
+        'tiempo' => '25 min',
+        'porciones' => '6 porciones',
+        'dificultad' => 'Media',
+        'imagen' => 'img/tiramisu.jpg',
+        'descripcion' => 'Postre frío en capas con soletas humedecidas en café espresso, crema suave de queso mascarpone y cacao espolvoreado.',
+        'ingredientes' => [
+            '250g de queso mascarpone frío',
+            '1 taza de crema para batir fría',
+            '1/2 taza de azúcar glass',
+            '1 taza de café espresso fuerte ya frío',
+            '24 galletas tipo soletas (savoiardi)',
+            '3 cucharadas de cacao en polvo sin azúcar'
+        ],
+        'pasos' => [
+            'Bate el queso mascarpone junto con el azúcar glass hasta obtener una mezcla cremosa sin grumos.',
+            'Aparte, bate la crema hasta formar picos suaves e intégrala con movimientos envolventes al mascarpone.',
+            'Sumerge rápidamente cada galleta en el café frío (1 segundo por lado para que no se deshagan) y forma una base en un refractario.',
+            'Cubre con la mitad de la crema de mascarpone y repite con otra capa de galletas y el resto de la crema.',
+            'Refrigera por al menos 4 horas y espolvorea cacao en polvo justo antes de servir.'
+        ]
     ]
 ];
 ?>

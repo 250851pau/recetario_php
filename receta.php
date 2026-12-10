@@ -1,10 +1,16 @@
 <?php
+session_start();
 require 'datos.php';
 
-// Obtener el ID de la receta desde la URL (ej. receta.php?id=1)
-$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
-$recetaActual = null;
+if (!isset($_SESSION['favoritos'])) {
+    $_SESSION['favoritos'] = [];
+}
 
+$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+// Multiplicador de porciones (solo permite 1, 2 o 3; por defecto 1)
+$multiplicador = isset($_GET['mult']) && in_array((int)$_GET['mult'], [1, 2, 3]) ? (int)$_GET['mult'] : 1;
+
+$recetaActual = null;
 foreach ($recetas as $receta) {
     if ($receta['id'] === $id) {
         $recetaActual = $receta;
@@ -12,10 +18,27 @@ foreach ($recetas as $receta) {
     }
 }
 
-// Si alguien escribe un ID que no existe en la URL, redirigir al inicio
 if (!$recetaActual) {
     header('Location: index.php');
     exit;
+}
+
+$esFavorita = in_array($recetaActual['id'], $_SESSION['favoritos']);
+
+// Función PHP para escalar cantidades (enteros y fracciones) automáticamente
+function escalarTexto($texto, $mult) {
+    if ($mult === 1) return $texto;
+    return preg_replace_callback('/^(\d+\/\d+|\d+)/', function($coincidencia) use ($mult) {
+        $valor = $coincidencia[1];
+        if (strpos($valor, '/') !== false) {
+            list($num, $den) = explode('/', $valor);
+            $resultado = ($num / $den) * $mult;
+        } else {
+            $resultado = (float)$valor * $mult;
+        }
+        // Formatear para evitar decimales largos innecesarios
+        return (floor($resultado) == $resultado) ? (string)$resultado : number_format($resultado, 1);
+    }, $texto);
 }
 ?>
 <!DOCTYPE html>
@@ -29,8 +52,11 @@ if (!$recetaActual) {
 <body>
 
     <header class="encabezado encabezado-compacto">
-        <div class="contenedor">
+        <div class="contenedor barra-superior-detalle">
             <a href="index.php" class="btn-volver">← Volver al recetario</a>
+            <a href="favoritos.php?id=<?= $recetaActual['id'] ?>" class="btn-fav-detalle <?= $esFavorita ? 'fav-activo' : '' ?>">
+                <?= $esFavorita ? '❤️ Guardada en Favoritas' : '🤍 Guardar en Favoritas' ?>
+            </a>
         </div>
     </header>
 
@@ -42,8 +68,18 @@ if (!$recetaActual) {
             
             <div class="info-rapida">
                 <div><strong>⏱ Tiempo:</strong> <?= htmlspecialchars($recetaActual['tiempo']) ?></div>
-                <div><strong>🍽 Porciones:</strong> <?= htmlspecialchars($recetaActual['porciones']) ?></div>
+                <div><strong>🍽 Porciones:</strong> <?= htmlspecialchars(escalarTexto($recetaActual['porciones'], $multiplicador)) ?></div>
                 <div><strong>📊 Dificultad:</strong> <?= htmlspecialchars($recetaActual['dificultad']) ?></div>
+            </div>
+
+            <!-- Calculadora dinámica de porciones -->
+            <div class="calculadora-porciones">
+                <span><strong>Calcular ingredientes para:</strong></span>
+                <div class="botones-mult">
+                    <a href="receta.php?id=<?= $id ?>&mult=1" class="btn-mult <?= $multiplicador === 1 ? 'activo' : '' ?>">1x (Original)</a>
+                    <a href="receta.php?id=<?= $id ?>&mult=2" class="btn-mult <?= $multiplicador === 2 ? 'activo' : '' ?>">2x (Doble)</a>
+                    <a href="receta.php?id=<?= $id ?>&mult=3" class="btn-mult <?= $multiplicador === 3 ? 'activo' : '' ?>">3x (Triple)</a>
+                </div>
             </div>
         </div>
 
@@ -51,10 +87,10 @@ if (!$recetaActual) {
 
         <div class="columnas-preparacion">
             <section class="bloque-ingredientes">
-                <h2>Ingredientes</h2>
+                <h2>Ingredientes <?= $multiplicador > 1 ? "(x$multiplicador)" : '' ?></h2>
                 <ul>
                     <?php foreach ($recetaActual['ingredientes'] as $ingrediente): ?>
-                        <li><?= htmlspecialchars($ingrediente) ?></li>
+                        <li><?= htmlspecialchars(escalarTexto($ingrediente, $multiplicador)) ?></li>
                     <?php endforeach; ?>
                 </ul>
             </section>

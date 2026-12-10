@@ -1,12 +1,22 @@
 <?php
+session_start();
 require 'datos.php';
 
-// Lógica para filtrar por categoría si el usuario hace clic en algún botón
+if (!isset($_SESSION['favoritos'])) {
+    $_SESSION['favoritos'] = [];
+}
+
 $categoriaSeleccionada = isset($_GET['categoria']) ? $_GET['categoria'] : 'Todas';
 $recetasFiltradas = [];
 
 foreach ($recetas as $receta) {
-    if ($categoriaSeleccionada === 'Todas' || $receta['categoria'] === $categoriaSeleccionada) {
+    if ($categoriaSeleccionada === 'Todas') {
+        $recetasFiltradas[] = $receta;
+    } elseif ($categoriaSeleccionada === 'Favoritas') {
+        if (in_array($receta['id'], $_SESSION['favoritos'])) {
+            $recetasFiltradas[] = $receta;
+        }
+    } elseif ($receta['categoria'] === $categoriaSeleccionada) {
         $recetasFiltradas[] = $receta;
     }
 }
@@ -29,25 +39,41 @@ foreach ($recetas as $receta) {
     </header>
 
     <main class="contenedor">
-        <!-- Barra de filtros por categoría -->
+        <!-- Barra de filtros con contador de favoritas -->
         <nav class="filtros">
             <?php
-            $categorias = ['Todas', 'Mexicana', 'Italiana', 'Mariscos', 'Saludable', 'Postres'];
+            $categorias = ['Todas', 'Favoritas', 'Mexicana', 'Italiana', 'Mariscos', 'Saludable', 'Postres'];
             foreach ($categorias as $cat):
                 $claseActiva = ($categoriaSeleccionada === $cat) ? 'activo' : '';
+                $etiqueta = ($cat === 'Favoritas') ? '❤️ Mis Favoritas (' . count($_SESSION['favoritos']) . ')' : $cat;
             ?>
                 <a href="index.php?categoria=<?= urlencode($cat) ?>" class="btn-filtro <?= $claseActiva ?>">
-                    <?= htmlspecialchars($cat) ?>
+                    <?= htmlspecialchars($etiqueta) ?>
                 </a>
             <?php endforeach; ?>
         </nav>
 
+        <!-- Mensaje si no hay favoritas guardadas aún -->
+        <?php if (empty($recetasFiltradas)): ?>
+            <div class="mensaje-vacio">
+                <p>Aún no tienes recetas guardadas en tus favoritas. Haz clic en el corazón de cualquier platillo para guardarlo aquí.</p>
+            </div>
+        <?php endif; ?>
+
         <!-- Cuadrícula dinámica de recetas -->
         <section class="grid-recetas">
-            <?php foreach ($recetasFiltradas as $receta): ?>
+            <?php foreach ($recetasFiltradas as $receta): 
+                $esFavorita = in_array($receta['id'], $_SESSION['favoritos']);
+            ?>
                 <article class="tarjeta">
                     <div class="tarjeta-imagen">
                         <span class="etiqueta-categoria"><?= htmlspecialchars($receta['categoria']) ?></span>
+                        
+                        <!-- Botón flotante de favorito -->
+                        <a href="favoritos.php?id=<?= $receta['id'] ?>" class="btn-fav <?= $esFavorita ? 'fav-activo' : '' ?>" title="Guardar en favoritos">
+                            <?= $esFavorita ? '❤️' : '🤍' ?>
+                        </a>
+
                         <img src="<?= htmlspecialchars($receta['imagen']) ?>" alt="<?= htmlspecialchars($receta['titulo']) ?>">
                     </div>
                     <div class="tarjeta-contenido">
