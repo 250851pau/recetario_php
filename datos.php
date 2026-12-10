@@ -124,7 +124,6 @@ $recetas = [
             'Hornea durante 25 minutos exactos para que queden húmedos en el centro. Deja enfriar antes de cortar.'
         ]
     ],
-    ,
     [
         'id' => 6,
         'titulo' => 'Enchiladas Verdes de Pollo',
